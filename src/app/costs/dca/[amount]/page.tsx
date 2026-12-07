@@ -136,7 +136,9 @@ export default async function DcaAmountPage({ params }: { params: Promise<{ amou
       <p className="mt-3 text-xs text-zinc-500">
         {buys} {weekly ? "weekly" : "monthly"} buys of {usd0(amount)}.{weekly ? null : " Path notes describe the weekly setup; the same fee and spread rules apply to monthly recurring buys (Strike and River waive the trading fee from the second monthly purchase)."} Custody fees are included where our modeled path pays them. Withdrawal and miner fees are excluded; see{" "}
         <Link href="/costs/bitcoin-withdrawal-fees" className="text-amber-400 hover:underline">Bitcoin withdrawal fees</Link>.{" "}
-        <Link href="/methodology" className="text-amber-400 hover:underline">Methodology</Link>
+        <Link href="/methodology" className="text-amber-400 hover:underline">Methodology</Link>{" "}·{" "}
+        <Link href="/costs/cheapest/long-term" className="text-amber-400 hover:underline">5- and 10-year cost</Link>{" "}·{" "}
+        <Link href="/costs/cheapest/self-custody" className="text-amber-400 hover:underline">Cheapest into self-custody</Link>
       </p>
 
       <section className="mt-10">

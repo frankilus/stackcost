@@ -102,7 +102,7 @@ export default function WithdrawalFees() {
       </section>
       <p className="mt-3 text-xs text-zinc-500">
         Policies as stated on each platform&apos;s public pages, checked {WITHDRAWALS_VERIFIED} (ET). Network fees and in-app quotes change. Always check the fee on the confirm screen.
-        Withdrawal costs are <strong className="text-zinc-400">not</strong> part of our <Link href={`/costs/${HUB_SLUG}`} className="text-amber-400 hover:underline">all-in DCA ranking</Link>. See the <Link href="/methodology" className="text-amber-400 hover:underline">methodology</Link>.
+        Withdrawal costs are <strong className="text-zinc-400">not</strong> part of our <Link href={`/costs/${HUB_SLUG}`} className="text-amber-400 hover:underline">all-in DCA ranking</Link>. See the <Link href="/methodology" className="text-amber-400 hover:underline">methodology</Link>. Buy cost and withdrawal policy combined: <Link href="/costs/cheapest/self-custody" className="text-amber-400 hover:underline">cheapest way to DCA into self-custody</Link>.
       </p>
 
       <section className="mt-12 space-y-8">

@@ -8,6 +8,7 @@ import { costPages, HUB_SLUG } from "@/lib/costPages";
 import { DCA_AMOUNTS, DCA_MONTHLY_AMOUNTS, dcaSlug } from "@/lib/dcaAmounts";
 import { BUY_AMOUNTS, buyPath } from "@/lib/oneTimeBuys";
 import { LAST_UPDATED, platforms } from "@/lib/platforms";
+import { SCENARIO_HUB_PATH, scenarioPath, scenarios } from "@/lib/scenarios";
 
 const TITLE = "Cheapest Way to DCA Bitcoin in the US (2026): All-In Cost Ranking";
 const DESC = `${platforms.length} US Bitcoin DCA platforms ranked by true all-in cost — fees, spread, custody — at $25, $100, $500/week. Sources linked. Updated ${LAST_UPDATED}.`;
@@ -102,6 +103,12 @@ export default function Hub() {
         <div className="mt-4 flex flex-wrap gap-3 text-sm">
           {BUY_AMOUNTS.map((a) => (
             <Link key={a} href={buyPath(a)} className="rounded-lg border border-zinc-800 px-3 py-1.5 text-zinc-300 hover:border-amber-500/50 hover:text-amber-400">Buy ${a.toLocaleString("en-US")} once</Link>
+          ))}
+        </div>
+        <h2 className="mt-8 text-xl font-semibold text-zinc-50"><Link href={SCENARIO_HUB_PATH} className="hover:text-amber-400">Cheapest by scenario</Link></h2>
+        <div className="mt-4 flex flex-wrap gap-3 text-sm">
+          {scenarios.map((s) => (
+            <Link key={s.slug} href={scenarioPath(s.slug)} className="rounded-lg border border-zinc-800 px-3 py-1.5 text-zinc-300 hover:border-amber-500/50 hover:text-amber-400">{s.label}</Link>
           ))}
         </div>
       </section>

@@ -5,6 +5,7 @@ import { LAST_UPDATED } from "@/lib/platforms";
 import { allDcaSlugs } from "@/lib/dcaAmounts";
 import { BUY_AMOUNTS, BUY_HUB_PATH, buyPath, ONE_TIME_VERIFIED } from "@/lib/oneTimeBuys";
 import { withdrawals, WITHDRAWALS_SLUG, WITHDRAWALS_VERIFIED } from "@/lib/withdrawals";
+import { SCENARIO_HUB_PATH, scenarioPath, scenarios, SCENARIO_VERIFIED } from "@/lib/scenarios";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date(`${LAST_UPDATED}T12:00:00-04:00`);
@@ -80,6 +81,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...BUY_AMOUNTS.map((a) => ({
       url: `${SITE_URL}${buyPath(a)}`,
       lastModified: new Date(`${ONE_TIME_VERIFIED}T12:00:00-05:00`),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
+    {
+      url: `${SITE_URL}${SCENARIO_HUB_PATH}`,
+      lastModified: new Date(`${SCENARIO_VERIFIED}T12:00:00-05:00`),
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    },
+    ...scenarios.map((s) => ({
+      url: `${SITE_URL}${scenarioPath(s.slug)}`,
+      lastModified: new Date(`${SCENARIO_VERIFIED}T12:00:00-05:00`),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),

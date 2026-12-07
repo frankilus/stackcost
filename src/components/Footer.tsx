@@ -6,6 +6,7 @@ import { platforms } from "@/lib/platforms";
 import { withdrawalsRanked } from "@/lib/withdrawals";
 import { DCA_AMOUNTS, DCA_MONTHLY_AMOUNTS, dcaSlug } from "@/lib/dcaAmounts";
 import { BUY_AMOUNTS, BUY_HUB_PATH, buyPath } from "@/lib/oneTimeBuys";
+import { SCENARIO_HUB_PATH, scenarioPath, scenarios } from "@/lib/scenarios";
 
 export function Footer() {
   return (
@@ -39,6 +40,10 @@ export function Footer() {
           <span aria-hidden>·</span>
           <Link href={BUY_HUB_PATH} className="hover:text-amber-400">
             One-time buy costs
+          </Link>
+          <span aria-hidden>·</span>
+          <Link href={SCENARIO_HUB_PATH} className="hover:text-amber-400">
+            Cheapest by scenario
           </Link>
           <span aria-hidden>·</span>
           <Link href="/compare" className="hover:text-amber-400">
@@ -87,6 +92,11 @@ export function Footer() {
           {BUY_AMOUNTS.map((a) => (
             <Link key={`b${a}`} href={buyPath(a)} className="hover:text-amber-400">
               Cost to buy ${a.toLocaleString("en-US")} of bitcoin
+            </Link>
+          ))}
+          {scenarios.map((s) => (
+            <Link key={`s${s.slug}`} href={scenarioPath(s.slug)} className="hover:text-amber-400">
+              Cheapest: {s.label}
             </Link>
           ))}
         </div>
