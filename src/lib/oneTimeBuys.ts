@@ -41,7 +41,7 @@ export interface OneTimeCost {
 }
 
 /** Strike one-time fee tiers (monthly traded volume, cumulative volume includes the trade itself). */
-const STRIKE_TIERS: { minUsd: number; pct: number }[] = [
+export const STRIKE_TIERS: { minUsd: number; pct: number }[] = [
   { minUsd: 15_000_000, pct: 0.0025 },
   { minUsd: 5_000_000, pct: 0.0039 },
   { minUsd: 500_000, pct: 0.0059 },

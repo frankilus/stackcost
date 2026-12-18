@@ -23,12 +23,13 @@ export function CalculatorClient() {
   }, []);
 
   const amount = Number(raw);
-  const valid = Number.isFinite(amount) && amount > 0 && amount <= MAX;
+  const valid = Number.isFinite(amount) && amount >= 1 && amount <= MAX;
   const buys = BUYS[freq];
 
   const ranked = useMemo(() => {
     if (!valid) return [];
     return platforms
+      .filter(p => p.id !== "fold" || amount >= 10)
       .map((p) => ({ p, c: computeCost(p, amount, buys), page: costPages.find((c) => c.platformId === p.id) }))
       .sort((a, b) => a.c.allInCostUsd - b.c.allInCostUsd);
   }, [amount, buys, valid]);
@@ -81,12 +82,13 @@ export function CalculatorClient() {
       {valid && ranked.length > 0 && (
         <>
           <p className="mt-6 text-base text-zinc-300">
-            Cheapest: <strong className="text-amber-400">{ranked[0].p.name}</strong> at {formatUsd(ranked[0].c.allInCostUsd)}/yr.
-            Most expensive: {ranked[ranked.length - 1].p.name} at {formatUsd(ranked[ranked.length - 1].c.allInCostUsd)}/yr — a{" "}
+            Lowest estimated cost: <strong className="text-amber-400">{ranked[0].p.name}</strong> at {formatUsd(ranked[0].c.allInCostUsd)}/yr.
+            Highest estimate: {ranked[ranked.length - 1].p.name} at {formatUsd(ranked[ranked.length - 1].c.allInCostUsd)}/yr — a{" "}
             {formatUsd(ranked[ranked.length - 1].c.allInCostUsd - ranked[0].c.allInCostUsd)} difference.
           </p>
+          <p className="my-3 text-sm text-zinc-500">Assumes no prior trading volume. Coinbase fees and variable spreads are estimates. Check the quote and order limits before buying.{amount < 10 && " Fold requires at least $10 per buy."}</p>
           <div className="mt-4 overflow-x-auto rounded-xl border border-zinc-800">
-            <table className="w-full min-w-[720px] text-left text-sm">
+            <table className="ledger w-full min-w-[720px] text-left text-sm">
               <thead>
                 <tr className="border-b border-zinc-800 bg-zinc-900/80 text-xs uppercase tracking-wide text-zinc-400">
                   <th className="px-4 py-3">#</th>
@@ -101,19 +103,19 @@ export function CalculatorClient() {
               <tbody>
                 {ranked.map((r, i) => (
                   <tr key={r.p.id} className="border-b border-zinc-800/80 last:border-0 text-zinc-200">
-                    <td className="px-4 py-3 text-zinc-500">{i + 1}</td>
-                    <td className="px-4 py-3 font-medium">{r.p.name}</td>
-                    <td className="px-4 py-3 tabular-nums">{formatUsd(r.c.buyFeesPaid)}</td>
-                    <td className="px-4 py-3 tabular-nums">
+                    <td data-label="" className="px-4 py-3 text-zinc-500">{i + 1}</td>
+                    <td data-label="Platform" className="name-cell px-4 py-3 font-medium">{r.p.name}</td>
+                    <td data-label="Buy fees / yr" className="px-4 py-3 tabular-nums">{formatUsd(r.c.buyFeesPaid)}{r.p.id === "coinbase" && <div className="text-xs text-zinc-500">estimate</div>}</td>
+                    <td data-label="Spread / yr" className="px-4 py-3 tabular-nums">
                       {formatUsd(r.c.spreadPaid)}
                       {r.p.spreadConfidence === "estimate" && r.p.spreadEstimatePct > 0 ? <div className="text-xs text-zinc-500">estimate</div> : null}
                     </td>
-                    <td className="px-4 py-3 tabular-nums">{formatUsd(r.c.custodyPaid)}</td>
-                    <td className="px-4 py-3 tabular-nums">
+                    <td data-label="Custody / yr" className="px-4 py-3 tabular-nums">{formatUsd(r.c.custodyPaid)}</td>
+                    <td data-label="Total / yr" className="total px-4 py-3 tabular-nums">
                       {formatUsd(r.c.allInCostUsd)}
                       <div className="text-xs text-zinc-500">{formatPct(r.c.allInPct)}</div>
                     </td>
-                    <td className="px-4 py-3">
+                    <td data-label="" className="px-4 py-3">
                       {r.page ? <a href={`/costs/${r.page.slug}`} className="text-amber-400 hover:underline">True cost →</a> : null}
                     </td>
                   </tr>

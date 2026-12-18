@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 import { getAllComparePairs } from "./src/lib/compares";
 
-const nextConfig: NextConfig = {
+const nextConfig: NextConfig = { devIndicators: false,
   async redirects() {
     // /compare/b-vs-a -> canonical /compare/a-vs-b (permanent = 308)
     return getAllComparePairs().map((p) => ({

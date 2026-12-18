@@ -20,7 +20,7 @@ export function ComparisonTable() {
   return (
     <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900/40">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[860px] border-collapse text-left text-sm">
+        <table className="ledger w-full min-w-[860px] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-zinc-800 bg-zinc-900/80 text-xs uppercase tracking-wide text-zinc-400">
               <th className="px-4 py-3 font-medium">#</th>
@@ -73,7 +73,7 @@ function FragmentRow({
 }) {
   const buyLabel = platform.firstBuyPaysStandardFee
     ? `${formatPct(platform.buyFeePct)} DCA*`
-    : formatPct(platform.buyFeePct);
+    : formatPct(platform.buyFeePct) + (platform.id === "coinbase" ? " est." : "");
   const spreadLabel =
     platform.spreadConfidence === "estimate"
       ? `~${formatPct(platform.spreadEstimatePct)} est.`
@@ -86,23 +86,23 @@ function FragmentRow({
         onClick={onToggle}
         aria-expanded={open}
       >
-        <td className="px-4 py-3 tabular-nums text-zinc-500">{rank}</td>
-        <td className="px-4 py-3">
-          <div className="font-medium text-zinc-100">{platform.name}</div>
+        <td data-label="" className="px-4 py-3 tabular-nums text-zinc-500">{rank}</td>
+        <td data-label="Platform" className="name-cell px-4 py-3">
+          <button type="button" aria-expanded={open}>{platform.name}</button>
           <div className="text-xs text-zinc-500">{platform.pathModeled.slice(0, 48)}…</div>
         </td>
-        <td className="px-4 py-3 tabular-nums text-zinc-200">{buyLabel}</td>
-        <td className="px-4 py-3 tabular-nums text-zinc-200">{spreadLabel}</td>
-        <td className="max-w-[160px] px-4 py-3 text-zinc-400">
+        <td data-label="Buy fee" className="px-4 py-3 tabular-nums text-zinc-200">{buyLabel}</td>
+        <td data-label="Spread" className="px-4 py-3 tabular-nums text-zinc-200">{spreadLabel}</td>
+        <td data-label="Funding" className="max-w-[160px] px-4 py-3 text-zinc-400">
           <span className="line-clamp-2">{platform.fundingNotes}</span>
         </td>
-        <td className="max-w-[160px] px-4 py-3 text-zinc-400">
+        <td data-label="Withdrawal" className="max-w-[160px] px-4 py-3 text-zinc-400">
           <span className="line-clamp-2">{platform.withdrawalBtc}</span>
         </td>
-        <td className="max-w-[140px] px-4 py-3 text-zinc-400">
+        <td data-label="Custody" className="max-w-[140px] px-4 py-3 text-zinc-400">
           <span className="line-clamp-2">{platform.custodyNotes}</span>
         </td>
-        <td className="px-4 py-3">
+        <td data-label="Cost per year" className="total px-4 py-3">
           <div className="font-semibold tabular-nums text-amber-400">
             {formatUsd(cost.allInCostUsd)}
           </div>

@@ -31,7 +31,7 @@ export interface Platform {
   notes: string;
 }
 
-export const LAST_UPDATED = "2026-11-09";
+export const LAST_UPDATED = "2026-12-18";
 export const SCENARIO = {
   weeklyUsd: 100,
   weeks: 52,
@@ -300,9 +300,9 @@ export const platforms: Platform[] = [
     pathModeled: "Free Fold plan, no Reserve balance: 1% fee on every recurring buy + ~0.5% combined Fold/BitGo spread ESTIMATE. A $5,000+ Reserve balance drops Fold's fee and added spread to 0% (BitGo market spread remains) — not modeled because it requires parking $5,000 with Fold.",
     sources: [
       {
-        label: "Fold: Getting back to what we do best (Reserve, 2026-10-20)",
-        url: "https://blog.foldapp.com/getting-back-to-what-we-do-best",
-        accessed: "2026-11-09",
+        label: "Fold terms and transaction fees",
+        url: "https://foldapp.com/legal/terms-of-service",
+        accessed: "2026-12-18",
       },
       {
         label: "Fold: No Transaction Fees. No Added Spread. Just Bitcoin. (2026-11-05)",

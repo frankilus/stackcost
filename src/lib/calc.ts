@@ -1,3 +1,4 @@
+import { STRIKE_TIERS } from "./oneTimeBuys";
 import { Platform, SCENARIO } from "./platforms";
 
 export interface CostBreakdown {
@@ -51,7 +52,10 @@ export function computeCost(
 
   const tier = p.buyFeeTiers?.find((t) => weeklyUsd <= t.maxUsd);
   const feePct = tier ? tier.pct : p.buyFeePct;
-  const standardPct = tier ? tier.pct : p.standardBuyFeePct;
+  // First purchase counts toward its own tier. Assume no prior trading volume.
+  const standardPct = p.id === "strike"
+    ? STRIKE_TIERS.find(t => weeklyUsd >= t.minUsd)!.pct
+    : tier?.pct ?? p.standardBuyFeePct;
 
   let buyFeesPaid: number;
   if (p.firstBuyPaysStandardFee) {
