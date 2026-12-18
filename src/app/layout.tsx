@@ -73,7 +73,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <header className="border-b border-zinc-800/80">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+          <div className="mx-auto max-w-6xl px-4 pt-3 sm:px-6">
+            <a href="https://pymtw.com/tools/" className="text-sm text-zinc-400 hover:text-amber-400">
+              ← PYMTW Money Tools
+            </a>
+          </div>
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 pb-4 pt-2 sm:px-6">
             <Link href="/" className="text-lg font-semibold tracking-tight text-zinc-50">
               Stack<span className="text-amber-400">Cost</span>
             </Link>

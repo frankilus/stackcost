@@ -9,7 +9,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const HOST = "stackcost-pink.vercel.app";
+const HOST = "stackcost.pymtw.com";
 const SITE = `https://${HOST}`;
 
 async function loadKey() {

@@ -102,7 +102,7 @@ export default function OgImage() {
                 color: "#71717a",
               }}
             >
-              stackcost-pink.vercel.app
+              stackcost.pymtw.com
             </div>
           </div>
           <div

@@ -1,6 +1,6 @@
 import { platforms, type Platform } from "./platforms";
 
-export const SITE_URL = "https://stackcost-pink.vercel.app";
+export const SITE_URL = "https://stackcost.pymtw.com";
 
 export interface ComparePair {
   slug: string;
