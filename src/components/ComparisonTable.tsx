@@ -88,7 +88,7 @@ function FragmentRow({
       >
         <td data-label="" className="px-4 py-3 tabular-nums text-zinc-500">{rank}</td>
         <td data-label="Platform" className="name-cell px-4 py-3">
-          <button type="button" aria-expanded={open}>{platform.name}</button>
+          <button type="button" aria-expanded={open}>{platform.name}</button><small className="ny-status">NY · {platform.id==="kraken"?"Unavailable":"Check with provider"}</small>
           <div className="text-xs text-zinc-500">{platform.pathModeled.slice(0, 48)}…</div>
         </td>
         <td data-label="Buy fee" className="px-4 py-3 tabular-nums text-zinc-200">{buyLabel}</td>

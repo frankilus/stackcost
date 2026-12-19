@@ -82,7 +82,7 @@ export function CalculatorClient() {
       {valid && ranked.length > 0 && (
         <>
           <p className="mt-6 text-base text-zinc-300">
-            Lowest estimated cost: <strong className="text-amber-400">{ranked[0].p.name}</strong> at {formatUsd(ranked[0].c.allInCostUsd)}/yr.
+            Lowest US estimate before state eligibility checks: <strong className="text-amber-400">{ranked[0].p.name}</strong> at {formatUsd(ranked[0].c.allInCostUsd)}/yr.
             Highest estimate: {ranked[ranked.length - 1].p.name} at {formatUsd(ranked[ranked.length - 1].c.allInCostUsd)}/yr — a{" "}
             {formatUsd(ranked[ranked.length - 1].c.allInCostUsd - ranked[0].c.allInCostUsd)} difference.
           </p>
@@ -104,7 +104,7 @@ export function CalculatorClient() {
                 {ranked.map((r, i) => (
                   <tr key={r.p.id} className="border-b border-zinc-800/80 last:border-0 text-zinc-200">
                     <td data-label="" className="px-4 py-3 text-zinc-500">{i + 1}</td>
-                    <td data-label="Platform" className="name-cell px-4 py-3 font-medium">{r.p.name}</td>
+                    <td data-label="Platform" className="name-cell px-4 py-3 font-medium">{r.p.name}<small className="ny-status">NY · {r.p.id==="kraken"?"Unavailable":"Check with provider"}</small></td>
                     <td data-label="Buy fees / yr" className="px-4 py-3 tabular-nums">{formatUsd(r.c.buyFeesPaid)}{r.p.id === "coinbase" && <div className="text-xs text-zinc-500">estimate</div>}</td>
                     <td data-label="Spread / yr" className="px-4 py-3 tabular-nums">
                       {formatUsd(r.c.spreadPaid)}

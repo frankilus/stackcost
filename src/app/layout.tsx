@@ -7,13 +7,13 @@ import { SITE_URL } from "@/lib/compares";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   verification: { google: "9tORGYiEX2iqEdbe1s6BacBEZU9-t-XEKmHAOZlHkc0" },
-  title: "StackCost — Cheapest Way to DCA Bitcoin in the US (2026 True-Cost Comparison)",
+  title: "StackCost — Compare Recurring Bitcoin Costs in the US (2026 True-Cost Comparison)",
   description:
     "True all-in cost of recurring Bitcoin buys on Cash App, Strike, River, Robinhood, Swan, Kraken, Coinbase, PayPal and Fold. Fees, spreads and custody modeled for $100/week DCA — sources linked, estimates labeled.",
   openGraph: {
     title: "StackCost — The real all-in cost to DCA Bitcoin",
     description:
-      "Fees + spreads + custody for recurring Bitcoin buys on 9 US platforms. Find the cheapest DCA path.",
+      "Fees + spreads + custody for recurring Bitcoin buys on 9 US platforms. Compare estimated fees.",
     type: "website",
     url: SITE_URL,
     siteName: "StackCost",
@@ -62,7 +62,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <SiteNav />
-        <main id="main">{children}</main>
+        <main id="main"><details className="ny-check"><summary>Comparing from New York? <span>Check availability</span></summary><p>US comparisons show estimated costs. A low cost does not establish eligibility or guarantee a quote.</p><p><a href="https://support.kraken.com/articles/quick-start-for-clients-in-the-united-states">Kraken</a> excludes New York residents. Other providers marked “Check” have no confirmed status here.</p><p><b>Ask the provider</b> · Does the app support recurring purchases and my preferred withdrawal method in my state? What spread and transfer fees apply?</p><small>Eligibility notes reviewed December 18, 2026 · <a href="https://www.dfs.ny.gov/virtual_currency_businesses">NY DFS resources</a></small></details>{children}</main>
         <Footer />
       </body>
     </html>
