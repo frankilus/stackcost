@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata } from "next";
 import { SiteNav } from "@/components/SiteNav";
 import "./globals.css";
@@ -64,6 +65,7 @@ export default function RootLayout({
         <SiteNav />
         <main id="main"><details className="ny-check"><summary>Comparing from New York? <span>Check availability</span></summary><p>US comparisons show estimated costs. A low cost does not establish eligibility or guarantee a quote.</p><p><a href="https://support.kraken.com/articles/quick-start-for-clients-in-the-united-states">Kraken</a> excludes New York residents. Other providers marked “Check” have no confirmed status here.</p><p><b>Ask the provider</b> · Does the app support recurring purchases and my preferred withdrawal method in my state? What spread and transfer fees apply?</p><small>Eligibility notes reviewed December 18, 2026 · <a href="https://www.dfs.ny.gov/virtual_currency_businesses">NY DFS resources</a></small></details>{children}</main>
         <Footer />
+        <Script src="/assets/brand/feedback-tab.js?v=3d5e919083ed" strategy="afterInteractive" />
       </body>
     </html>
   );
